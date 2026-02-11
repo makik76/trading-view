@@ -1,0 +1,564 @@
+/* ================================
+   TradeView Pro - Dashboard Styles
+   ================================ */
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: calc(100vh - 64px);
+}
+
+/* === Sidebar === */
+.dashboard-sidebar {
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    padding: var(--space-lg) 0;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: 0 var(--space-sm);
+}
+
+.sidebar-nav .nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: all var(--transition-fast);
+}
+
+.sidebar-nav .nav-item:hover {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-white);
+}
+
+.sidebar-nav .nav-item.active {
+    background: rgba(41, 98, 255, 0.1);
+    color: var(--accent-primary);
+}
+
+.sidebar-nav .nav-item i {
+    width: 20px;
+    text-align: center;
+}
+
+/* === Main Content === */
+.dashboard-main {
+    padding: var(--space-xl);
+    overflow-y: auto;
+}
+
+/* === Header === */
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-2xl);
+}
+
+.dashboard-header .page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: var(--space-xs);
+}
+
+.welcome-text {
+    color: var(--text-secondary);
+}
+
+.date-range {
+    display: flex;
+    gap: var(--space-xs);
+    background: var(--bg-secondary);
+    padding: 4px;
+    border-radius: var(--radius-md);
+}
+
+.range-btn {
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: all var(--transition-fast);
+}
+
+.range-btn:hover {
+    color: var(--text-white);
+}
+
+.range-btn.active {
+    background: var(--accent-primary);
+    color: white;
+}
+
+/* === Portfolio Summary === */
+.portfolio-summary {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-2xl);
+}
+
+.portfolio-value {
+    padding: var(--space-xl);
+    position: relative;
+    overflow: hidden;
+}
+
+.value-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-sm);
+}
+
+.value-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.value-amount {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text-white);
+    font-family: var(--font-mono);
+    margin-bottom: var(--space-sm);
+}
+
+.value-change {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: 0.95rem;
+}
+
+.portfolio-chart {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    opacity: 0.8;
+}
+
+.portfolio-chart svg {
+    width: 100%;
+    height: 100%;
+}
+
+.portfolio-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+}
+
+.portfolio-stats .stat-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+}
+
+.portfolio-stats .stat-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 0;
+}
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-info .stat-value {
+    display: block;
+    font-size: 1.5rem;
+    margin-bottom: 0;
+}
+
+.stat-info .stat-label {
+    font-size: 0.8rem;
+}
+
+.stat-badge {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* === Dashboard Grid === */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+}
+
+/* === Holdings Section === */
+.holdings-section {
+    grid-column: span 1;
+}
+
+.holdings-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.holding-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr 100px;
+    gap: var(--space-md);
+    align-items: center;
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.holding-item:last-child {
+    border-bottom: none;
+}
+
+.holding-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.holding-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-white);
+}
+
+.holding-name {
+    display: block;
+    font-weight: 600;
+    color: var(--text-white);
+}
+
+.holding-amount {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.holding-value {
+    text-align: right;
+}
+
+.holding-value .value {
+    display: block;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    color: var(--text-white);
+}
+
+.holding-value .change {
+    font-size: 0.8rem;
+    font-family: var(--font-mono);
+}
+
+.holding-allocation {
+    height: 6px;
+    background: var(--bg-tertiary);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.allocation-bar {
+    height: 100%;
+    background: var(--accent-gradient);
+    border-radius: 3px;
+}
+
+/* === Trades Section === */
+.trades-section {
+    grid-column: span 1;
+}
+
+.trades-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.trade-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.trade-item:last-child {
+    border-bottom: none;
+}
+
+.trade-type {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+}
+
+.trade-type.buy {
+    background: rgba(38, 166, 154, 0.15);
+    color: var(--color-success);
+}
+
+.trade-type.sell {
+    background: rgba(239, 83, 80, 0.15);
+    color: var(--color-danger);
+}
+
+.trade-info {
+    flex: 1;
+}
+
+.trade-pair {
+    display: block;
+    font-weight: 600;
+    color: var(--text-white);
+}
+
+.trade-time {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.trade-details {
+    text-align: right;
+}
+
+.trade-amount {
+    display: block;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    color: var(--text-white);
+}
+
+.trade-price {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.trade-status {
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.trade-status.completed {
+    background: rgba(38, 166, 154, 0.15);
+    color: var(--color-success);
+}
+
+.trade-status.pending {
+    background: rgba(255, 183, 77, 0.15);
+    color: var(--color-warning);
+}
+
+/* === Alerts Section === */
+.alerts-section {
+    grid-column: span 1;
+}
+
+.alerts-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.alert-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.alert-item:last-child {
+    border-bottom: none;
+}
+
+.alert-item .alert-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(41, 98, 255, 0.15);
+    color: var(--accent-primary);
+    border-radius: var(--radius-full);
+}
+
+.alert-item.triggered .alert-icon {
+    background: rgba(38, 166, 154, 0.15);
+    color: var(--color-success);
+}
+
+.alert-item .alert-info {
+    flex: 1;
+}
+
+.alert-condition {
+    display: block;
+    font-weight: 500;
+    color: var(--text-white);
+    font-size: 0.9rem;
+}
+
+.alert-item .alert-status {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* === Quick Actions === */
+.actions-section {
+    grid-column: span 1;
+}
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+}
+
+.action-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    text-align: center;
+    transition: all var(--transition-normal);
+}
+
+.action-card:hover {
+    border-color: var(--accent-primary);
+}
+
+.action-card .action-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(41, 98, 255, 0.1);
+    border-radius: var(--radius-md);
+    color: var(--accent-primary);
+    font-size: 1.25rem;
+}
+
+.action-card span {
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.action-card:hover span {
+    color: var(--text-white);
+}
+
+/* === Section Styles === */
+.glass-card .section-header {
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.glass-card .section-title {
+    font-size: 1.1rem;
+}
+
+.link-more {
+    color: var(--accent-primary);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* === Responsive === */
+@media (max-width: 1400px) {
+    .portfolio-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 992px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-sidebar {
+        display: none;
+    }
+
+    .portfolio-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-md);
+    }
+
+    .value-amount {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .portfolio-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .actions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .holding-item {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+    }
+
+    .holding-value {
+        text-align: left;
+    }
+
+    .holding-allocation {
+        display: none;
+    }
+}

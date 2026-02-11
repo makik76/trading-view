@@ -1,0 +1,580 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Charts - TradeView Pro{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/charts.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="charts-layout">
+    <!-- Sidebar -->
+    <aside class="charts-sidebar">
+        <div class="sidebar-section">
+            <div class="sidebar-header">
+                <h3>Watchlist</h3>
+                <button class="btn-icon btn-sm">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            <div class="watchlist-mini">
+                <div class="watchlist-item" data-symbol="BTCUSD">
+                    <div class="item-left">
+                        <span class="item-symbol">BTCUSD</span>
+                        <span class="item-name">Bitcoin</span>
+                    </div>
+                    <div class="item-right">
+                        <span class="item-price">67,245.32</span>
+                        <span class="item-change text-success">+2.32%</span>
+                    </div>
+                </div>
+                <div class="watchlist-item active" data-symbol="ETHUSD">
+                    <div class="item-left">
+                        <span class="item-symbol">ETHUSD</span>
+                        <span class="item-name">Ethereum</span>
+                    </div>
+                    <div class="item-right">
+                        <span class="item-price">3,456.78</span>
+                        <span class="item-change text-success">+1.82%</span>
+                    </div>
+                </div>
+                <div class="watchlist-item" data-symbol="AAPL">
+                    <div class="item-left">
+                        <span class="item-symbol">AAPL</span>
+                        <span class="item-name">Apple Inc</span>
+                    </div>
+                    <div class="item-right">
+                        <span class="item-price">178.92</span>
+                        <span class="item-change text-danger">-0.34%</span>
+                    </div>
+                </div>
+                <div class="watchlist-item" data-symbol="TSLA">
+                    <div class="item-left">
+                        <span class="item-symbol">TSLA</span>
+                        <span class="item-name">Tesla Inc</span>
+                    </div>
+                    <div class="item-right">
+                        <span class="item-price">245.60</span>
+                        <span class="item-change text-success">+3.21%</span>
+                    </div>
+                </div>
+                <div class="watchlist-item" data-symbol="NVDA">
+                    <div class="item-left">
+                        <span class="item-symbol">NVDA</span>
+                        <span class="item-name">NVIDIA</span>
+                    </div>
+                    <div class="item-right">
+                        <span class="item-price">892.34</span>
+                        <span class="item-change text-success">+4.56%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-header">
+                <h3>Market News</h3>
+            </div>
+            <div class="news-feed">
+                <div class="news-item">
+                    <span class="news-time">2 min ago</span>
+                    <p class="news-title">Bitcoin surges past $67K amid ETF inflows</p>
+                </div>
+                <div class="news-item">
+                    <span class="news-time">15 min ago</span>
+                    <p class="news-title">Fed holds rates steady, signals future cuts</p>
+                </div>
+                <div class="news-item">
+                    <span class="news-time">32 min ago</span>
+                    <p class="news-title">Tech stocks rally on AI earnings beat</p>
+                </div>
+                <div class="news-item">
+                    <span class="news-time">1 hr ago</span>
+                    <p class="news-title">Oil prices drop on inventory data</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Chart Area -->
+    <main class="charts-main">
+        <!-- Chart Header -->
+        <div class="chart-top-bar">
+            <div class="symbol-selector">
+                <button class="symbol-btn">
+                    <span class="symbol-icon">Ξ</span>
+                    <div class="symbol-info">
+                        <span class="symbol-name">ETHUSD</span>
+                        <span class="symbol-exchange">COINBASE • 1D</span>
+                    </div>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+
+            <div class="chart-timeframes">
+                <button class="tf-btn">1m</button>
+                <button class="tf-btn">5m</button>
+                <button class="tf-btn">15m</button>
+                <button class="tf-btn">1H</button>
+                <button class="tf-btn">4H</button>
+                <button class="tf-btn active">1D</button>
+                <button class="tf-btn">1W</button>
+                <button class="tf-btn">1M</button>
+            </div>
+
+            <div class="chart-type-selector">
+                <button class="type-btn active" title="Candlestick">
+                    <i class="fas fa-chart-candlestick"></i>
+                </button>
+                <button class="type-btn" title="Line">
+                    <i class="fas fa-chart-line"></i>
+                </button>
+                <button class="type-btn" title="Bar">
+                    <i class="fas fa-chart-bar"></i>
+                </button>
+                <button class="type-btn" title="Area">
+                    <i class="fas fa-chart-area"></i>
+                </button>
+            </div>
+
+            <div class="chart-actions">
+                <button class="action-btn" title="Indicators">
+                    <i class="fas fa-wave-square"></i>
+                    <span>Indicators</span>
+                </button>
+                <button class="action-btn" title="Templates">
+                    <i class="fas fa-layer-group"></i>
+                </button>
+                <button class="action-btn" title="Alerts">
+                    <i class="fas fa-bell"></i>
+                </button>
+                <button class="action-btn" title="Replay">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button class="action-btn" title="Settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Drawing Tools -->
+        <div class="drawing-toolbar">
+            <div class="tool-group">
+                <button class="tool-btn active" title="Cursor">
+                    <i class="fas fa-mouse-pointer"></i>
+                </button>
+                <button class="tool-btn" title="Crosshair">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+
+            <div class="tool-divider"></div>
+
+            <div class="tool-group">
+                <button class="tool-btn" title="Trend Line">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button class="tool-btn" title="Horizontal Line">
+                    <i class="fas fa-grip-lines"></i>
+                </button>
+                <button class="tool-btn" title="Vertical Line">
+                    <i class="fas fa-grip-lines-vertical"></i>
+                </button>
+                <button class="tool-btn" title="Ray">
+                    <i class="fas fa-arrow-right-long"></i>
+                </button>
+            </div>
+
+            <div class="tool-divider"></div>
+
+            <div class="tool-group">
+                <button class="tool-btn" title="Rectangle">
+                    <i class="far fa-square"></i>
+                </button>
+                <button class="tool-btn" title="Ellipse">
+                    <i class="far fa-circle"></i>
+                </button>
+                <button class="tool-btn" title="Triangle">
+                    <i class="fas fa-play fa-rotate-270"></i>
+                </button>
+            </div>
+
+            <div class="tool-divider"></div>
+
+            <div class="tool-group">
+                <button class="tool-btn" title="Fibonacci Retracement">
+                    <i class="fas fa-stairs"></i>
+                </button>
+                <button class="tool-btn" title="Pitchfork">
+                    <i class="fas fa-code-branch"></i>
+                </button>
+            </div>
+
+            <div class="tool-divider"></div>
+
+            <div class="tool-group">
+                <button class="tool-btn" title="Text">
+                    <i class="fas fa-font"></i>
+                </button>
+                <button class="tool-btn" title="Arrow">
+                    <i class="fas fa-arrow-up-long"></i>
+                </button>
+                <button class="tool-btn" title="Brush">
+                    <i class="fas fa-paintbrush"></i>
+                </button>
+            </div>
+
+            <div class="tool-divider"></div>
+
+            <div class="tool-group">
+                <button class="tool-btn" title="Measure">
+                    <i class="fas fa-ruler"></i>
+                </button>
+                <button class="tool-btn" title="Zoom In">
+                    <i class="fas fa-search-plus"></i>
+                </button>
+            </div>
+
+            <div class="tool-spacer"></div>
+
+            <div class="tool-group">
+                <button class="tool-btn" title="Undo">
+                    <i class="fas fa-undo"></i>
+                </button>
+                <button class="tool-btn" title="Redo">
+                    <i class="fas fa-redo"></i>
+                </button>
+                <button class="tool-btn" title="Delete All">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Chart Canvas -->
+        <div class="chart-container">
+            <div class="chart-area" id="mainChart">
+                <!-- Chart will be rendered here by JS -->
+                <div class="chart-placeholder">
+                    <svg viewBox="0 0 800 400" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="areaGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#26a69a;stop-opacity:0.3" />
+                                <stop offset="100%" style="stop-color:#26a69a;stop-opacity:0" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Grid Lines -->
+                        <g class="grid-lines" stroke="rgba(255,255,255,0.03)">
+                            <line x1="0" y1="80" x2="800" y2="80" />
+                            <line x1="0" y1="160" x2="800" y2="160" />
+                            <line x1="0" y1="240" x2="800" y2="240" />
+                            <line x1="0" y1="320" x2="800" y2="320" />
+                            <line x1="160" y1="0" x2="160" y2="400" />
+                            <line x1="320" y1="0" x2="320" y2="400" />
+                            <line x1="480" y1="0" x2="480" y2="400" />
+                            <line x1="640" y1="0" x2="640" y2="400" />
+                        </g>
+
+                        <!-- Candlesticks -->
+                        <g class="candlesticks">
+                            <!-- Green candles -->
+                            <rect x="30" y="280" width="8" height="50" fill="#26a69a" rx="1" />
+                            <line x1="34" y1="270" x2="34" y2="340" stroke="#26a69a" stroke-width="1" />
+
+                            <rect x="70" y="250" width="8" height="40" fill="#26a69a" rx="1" />
+                            <line x1="74" y1="240" x2="74" y2="300" stroke="#26a69a" stroke-width="1" />
+
+                            <rect x="110" y="260" width="8" height="35" fill="#ef5350" rx="1" />
+                            <line x1="114" y1="250" x2="114" y2="305" stroke="#ef5350" stroke-width="1" />
+
+                            <rect x="150" y="230" width="8" height="45" fill="#26a69a" rx="1" />
+                            <line x1="154" y1="220" x2="154" y2="285" stroke="#26a69a" stroke-width="1" />
+
+                            <rect x="190" y="200" width="8" height="50" fill="#26a69a" rx="1" />
+                            <line x1="194" y1="185" x2="194" y2="260" stroke="#26a69a" stroke-width="1" />
+
+                            <rect x="230" y="220" width="8" height="30" fill="#ef5350" rx="1" />
+                            <line x1="234" y1="210" x2="234" y2="260" stroke="#ef5350" stroke-width="1" />
+
+                            <rect x="270" y="180" width="8" height="55" fill="#26a69a" rx="1" />
+                            <line x1="274" y1="165" x2="274" y2="245" stroke="#26a69a" stroke-width="1" />
+
+                            <rect x="310" y="150" width="8" height="45" fill="#26a69a" rx="1" />
+                            <line x1="314" y1="135" x2="314" y2="205" stroke="#26a69a" stroke-width="1" />
+
+                            <rect x="350" y="170" width="8" height="35" fill="#ef5350" rx="1" />
+                            <line x1="354" y1="160" x2="354" y2="215" stroke="#ef5350" stroke-width="1" />
+
+                            <rect x="390" y="160" width="8" height="40" fill="#ef5350" rx="1" />
+                            <line x1="394" y1="145" x2="394" y2="210" stroke="#ef5350" stroke-width="1" />
+
+                            <rect x="430" y="130" width="8" height="50" fill="#26a69a" rx="1" />
+                            <line x1="434" y1="115" x2="434" y2="190" stroke="#26a69a" stroke-width="1" />
+
+                            <rect x="470" y="100" width="8" height="45" fill="#26a69a" rx="1" />
+                            <line x1="474" y1="85" x2="474" y2="155" stroke="#26a69a" stroke-width="1" />
+
+                            <rect x="510" y="120" width="8" height="35" fill="#ef5350" rx="1" />
+                            <line x1="514" y1="105" x2="514" y2="165" stroke="#ef5350" stroke-width="1" />
+
+                            <rect x="550" y="90" width="8" height="50" fill="#26a69a" rx="1" />
+                            <line x1="554" y1="75" x2="554" y2="150" stroke="#26a69a" stroke-width="1" />
+
+                            <rect x="590" y="70" width="8" height="40" fill="#26a69a" rx="1" />
+                            <line x1="594" y1="55" x2="594" y2="120" stroke="#26a69a" stroke-width="1" />
+
+                            <rect x="630" y="85" width="8" height="30" fill="#ef5350" rx="1" />
+                            <line x1="634" y1="75" x2="634" y2="125" stroke="#ef5350" stroke-width="1" />
+
+                            <rect x="670" y="60" width="8" height="45" fill="#26a69a" rx="1" />
+                            <line x1="674" y1="45" x2="674" y2="115" stroke="#26a69a" stroke-width="1" />
+
+                            <rect x="710" y="50" width="8" height="35" fill="#26a69a" rx="1" />
+                            <line x1="714" y1="35" x2="714" y2="95" stroke="#26a69a" stroke-width="1" />
+
+                            <rect x="750" y="40" width="8" height="30" fill="#26a69a" rx="1" />
+                            <line x1="754" y1="30" x2="754" y2="80" stroke="#26a69a" stroke-width="1" />
+                        </g>
+
+                        <!-- Moving Average Line -->
+                        <path class="ma-line" fill="none" stroke="#ff9800" stroke-width="1.5" stroke-dasharray="4,2"
+                            d="M30,310 Q150,250 270,200 T470,120 T754,55" />
+
+                        <!-- Current Price Line -->
+                        <line x1="0" y1="50" x2="800" y2="50" stroke="#26a69a" stroke-width="1"
+                            stroke-dasharray="3,3" />
+                        <rect x="755" y="42" width="45" height="16" fill="#26a69a" rx="2" />
+                        <text x="777" y="53" fill="white" font-size="10" text-anchor="middle"
+                            font-family="monospace">3,456</text>
+                    </svg>
+
+                    <!-- Price Scale -->
+                    <div class="price-scale">
+                        <span>3,600</span>
+                        <span>3,500</span>
+                        <span>3,400</span>
+                        <span>3,300</span>
+                        <span>3,200</span>
+                    </div>
+
+                    <!-- Time Scale -->
+                    <div class="time-scale">
+                        <span>Jan 15</span>
+                        <span>Jan 22</span>
+                        <span>Jan 29</span>
+                        <span>Feb 5</span>
+                        <span>Feb 12</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Volume Chart -->
+            <div class="volume-area">
+                <svg viewBox="0 0 800 60" preserveAspectRatio="none">
+                    <rect x="30" y="20" width="8" height="40" fill="rgba(38,166,154,0.5)" rx="1" />
+                    <rect x="70" y="25" width="8" height="35" fill="rgba(38,166,154,0.5)" rx="1" />
+                    <rect x="110" y="30" width="8" height="30" fill="rgba(239,83,80,0.5)" rx="1" />
+                    <rect x="150" y="15" width="8" height="45" fill="rgba(38,166,154,0.5)" rx="1" />
+                    <rect x="190" y="10" width="8" height="50" fill="rgba(38,166,154,0.5)" rx="1" />
+                    <rect x="230" y="35" width="8" height="25" fill="rgba(239,83,80,0.5)" rx="1" />
+                    <rect x="270" y="5" width="8" height="55" fill="rgba(38,166,154,0.5)" rx="1" />
+                    <rect x="310" y="10" width="8" height="50" fill="rgba(38,166,154,0.5)" rx="1" />
+                    <rect x="350" y="30" width="8" height="30" fill="rgba(239,83,80,0.5)" rx="1" />
+                    <rect x="390" y="25" width="8" height="35" fill="rgba(239,83,80,0.5)" rx="1" />
+                    <rect x="430" y="8" width="8" height="52" fill="rgba(38,166,154,0.5)" rx="1" />
+                    <rect x="470" y="3" width="8" height="57" fill="rgba(38,166,154,0.5)" rx="1" />
+                    <rect x="510" y="28" width="8" height="32" fill="rgba(239,83,80,0.5)" rx="1" />
+                    <rect x="550" y="12" width="8" height="48" fill="rgba(38,166,154,0.5)" rx="1" />
+                    <rect x="590" y="8" width="8" height="52" fill="rgba(38,166,154,0.5)" rx="1" />
+                    <rect x="630" y="32" width="8" height="28" fill="rgba(239,83,80,0.5)" rx="1" />
+                    <rect x="670" y="5" width="8" height="55" fill="rgba(38,166,154,0.5)" rx="1" />
+                    <rect x="710" y="10" width="8" height="50" fill="rgba(38,166,154,0.5)" rx="1" />
+                    <rect x="750" y="15" width="8" height="45" fill="rgba(38,166,154,0.5)" rx="1" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Chart Footer Info -->
+        <div class="chart-info-bar">
+            <div class="info-item">
+                <span class="info-label">O</span>
+                <span class="info-value text-success">3,412.50</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">H</span>
+                <span class="info-value text-success">3,478.90</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">L</span>
+                <span class="info-value text-danger">3,398.20</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">C</span>
+                <span class="info-value text-success">3,456.78</span>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-item">
+                <span class="info-label">Change</span>
+                <span class="info-value text-success">+44.28 (+1.30%)</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Volume</span>
+                <span class="info-value">1.2M</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Right Panel -->
+    <aside class="charts-panel">
+        <div class="panel-tabs">
+            <button class="panel-tab active">Order</button>
+            <button class="panel-tab">Depth</button>
+            <button class="panel-tab">Trades</button>
+        </div>
+
+        <div class="panel-content">
+            <!-- Order Widget -->
+            <div class="order-widget">
+                <div class="order-tabs">
+                    <button class="order-tab active">Buy</button>
+                    <button class="order-tab sell">Sell</button>
+                </div>
+
+                <div class="order-types">
+                    <button class="order-type-btn active">Limit</button>
+                    <button class="order-type-btn">Market</button>
+                    <button class="order-type-btn">Stop</button>
+                </div>
+
+                <div class="order-form">
+                    <div class="form-group">
+                        <label class="form-label">Price (USD)</label>
+                        <div class="input-group">
+                            <input type="text" class="form-input" value="3,456.78">
+                            <span class="input-suffix">USD</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Amount (ETH)</label>
+                        <div class="input-group">
+                            <input type="text" class="form-input" placeholder="0.00">
+                            <span class="input-suffix">ETH</span>
+                        </div>
+                    </div>
+
+                    <div class="amount-presets">
+                        <button class="preset-btn">25%</button>
+                        <button class="preset-btn">50%</button>
+                        <button class="preset-btn">75%</button>
+                        <button class="preset-btn">100%</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Total (USD)</label>
+                        <div class="input-group">
+                            <input type="text" class="form-input" placeholder="0.00" readonly>
+                            <span class="input-suffix">USD</span>
+                        </div>
+                    </div>
+
+                    <div class="available-balance">
+                        <span>Available:</span>
+                        <span class="balance-value">10,245.50 USD</span>
+                    </div>
+
+                    <button class="btn btn-success btn-lg w-full">
+                        <i class="fas fa-arrow-up"></i>
+                        Buy ETH
+                    </button>
+                </div>
+            </div>
+
+            <!-- Order Book -->
+            <div class="order-book">
+                <div class="book-header">
+                    <span>Price (USD)</span>
+                    <span>Amount</span>
+                    <span>Total</span>
+                </div>
+
+                <div class="book-asks">
+                    <div class="book-row ask">
+                        <span class="text-danger">3,462.50</span>
+                        <span>2.45</span>
+                        <span>8,483.12</span>
+                        <div class="book-bar ask" style="width: 85%"></div>
+                    </div>
+                    <div class="book-row ask">
+                        <span class="text-danger">3,461.20</span>
+                        <span>1.82</span>
+                        <span>6,299.38</span>
+                        <div class="book-bar ask" style="width: 65%"></div>
+                    </div>
+                    <div class="book-row ask">
+                        <span class="text-danger">3,459.80</span>
+                        <span>3.21</span>
+                        <span>11,105.96</span>
+                        <div class="book-bar ask" style="width: 95%"></div>
+                    </div>
+                    <div class="book-row ask">
+                        <span class="text-danger">3,458.10</span>
+                        <span>0.95</span>
+                        <span>3,285.20</span>
+                        <div class="book-bar ask" style="width: 35%"></div>
+                    </div>
+                    <div class="book-row ask">
+                        <span class="text-danger">3,457.50</span>
+                        <span>1.50</span>
+                        <span>5,186.25</span>
+                        <div class="book-bar ask" style="width: 55%"></div>
+                    </div>
+                </div>
+
+                <div class="book-spread">
+                    <span class="spread-price text-success">3,456.78</span>
+                    <span class="spread-label">Spread: 0.72 (0.02%)</span>
+                </div>
+
+                <div class="book-bids">
+                    <div class="book-row bid">
+                        <span class="text-success">3,456.00</span>
+                        <span>2.10</span>
+                        <span>7,257.60</span>
+                        <div class="book-bar bid" style="width: 75%"></div>
+                    </div>
+                    <div class="book-row bid">
+                        <span class="text-success">3,454.50</span>
+                        <span>1.65</span>
+                        <span>5,699.93</span>
+                        <div class="book-bar bid" style="width: 58%"></div>
+                    </div>
+                    <div class="book-row bid">
+                        <span class="text-success">3,453.20</span>
+                        <span>4.20</span>
+                        <span>14,503.44</span>
+                        <div class="book-bar bid" style="width: 100%"></div>
+                    </div>
+                    <div class="book-row bid">
+                        <span class="text-success">3,451.80</span>
+                        <span>0.85</span>
+                        <span>2,934.03</span>
+                        <div class="book-bar bid" style="width: 30%"></div>
+                    </div>
+                    <div class="book-row bid">
+                        <span class="text-success">3,450.10</span>
+                        <span>2.30</span>
+                        <span>7,935.23</span>
+                        <div class="book-bar bid" style="width: 80%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/charts.js' %}"></script>
+{% endblock %}

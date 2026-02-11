@@ -1,0 +1,389 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard - TradeView Pro{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active">
+                <i class="fas fa-th-large"></i>
+                <span>Overview</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-wallet"></i>
+                <span>Portfolio</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-exchange-alt"></i>
+                <span>Trades</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-history"></i>
+                <span>History</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-bell"></i>
+                <span>Alerts</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-star"></i>
+                <span>Watchlist</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-chart-pie"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1 class="page-title">Dashboard</h1>
+                <p class="welcome-text">Welcome back! Here's your portfolio overview.</p>
+            </div>
+            <div class="header-right">
+                <div class="date-range">
+                    <button class="range-btn active">24h</button>
+                    <button class="range-btn">7d</button>
+                    <button class="range-btn">30d</button>
+                    <button class="range-btn">1y</button>
+                    <button class="range-btn">All</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Portfolio Summary -->
+        <section class="portfolio-summary">
+            <div class="portfolio-value glass-card">
+                <div class="value-header">
+                    <span class="value-label">Total Portfolio Value</span>
+                    <span class="badge badge-success">Live</span>
+                </div>
+                <div class="value-amount">$127,458.32</div>
+                <div class="value-change text-success">
+                    <i class="fas fa-arrow-up"></i>
+                    +$3,245.67 (+2.61%) today
+                </div>
+                <div class="portfolio-chart">
+                    <svg viewBox="0 0 400 80" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="portfolioGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#26a69a;stop-opacity:0.4" />
+                                <stop offset="100%" style="stop-color:#26a69a;stop-opacity:0" />
+                            </linearGradient>
+                        </defs>
+                        <path fill="url(#portfolioGradient)"
+                            d="M0,60 Q50,55 100,50 T200,40 T300,30 T400,20 L400,80 L0,80 Z" />
+                        <path fill="none" stroke="#26a69a" stroke-width="2"
+                            d="M0,60 Q50,55 100,50 T200,40 T300,30 T400,20" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="portfolio-stats">
+                <div class="stat-card hover-lift">
+                    <div class="stat-icon success">
+                        <i class="fas fa-arrow-trend-up"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value">$8,456.23</span>
+                        <span class="stat-label">Total Profit</span>
+                    </div>
+                    <span class="stat-badge text-success">+6.64%</span>
+                </div>
+
+                <div class="stat-card hover-lift">
+                    <div class="stat-icon warning">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value">12</span>
+                        <span class="stat-label">Active Assets</span>
+                    </div>
+                </div>
+
+                <div class="stat-card hover-lift">
+                    <div class="stat-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value">48</span>
+                        <span class="stat-label">Total Trades</span>
+                    </div>
+                </div>
+
+                <div class="stat-card hover-lift">
+                    <div class="stat-icon danger">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value">68%</span>
+                        <span class="stat-label">Win Rate</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Grid -->
+        <div class="dashboard-grid">
+            <!-- Holdings -->
+            <section class="holdings-section glass-card">
+                <div class="section-header">
+                    <h2 class="section-title">Your Holdings</h2>
+                    <a href="#" class="link-more">View All</a>
+                </div>
+                <div class="holdings-list">
+                    <div class="holding-item">
+                        <div class="holding-info">
+                            <div class="holding-icon">₿</div>
+                            <div>
+                                <span class="holding-name">Bitcoin</span>
+                                <span class="holding-amount">0.5 BTC</span>
+                            </div>
+                        </div>
+                        <div class="holding-value">
+                            <span class="value">$33,622.66</span>
+                            <span class="change text-success">+2.32%</span>
+                        </div>
+                        <div class="holding-allocation">
+                            <div class="allocation-bar" style="width: 35%"></div>
+                        </div>
+                    </div>
+
+                    <div class="holding-item">
+                        <div class="holding-info">
+                            <div class="holding-icon">Ξ</div>
+                            <div>
+                                <span class="holding-name">Ethereum</span>
+                                <span class="holding-amount">8.2 ETH</span>
+                            </div>
+                        </div>
+                        <div class="holding-value">
+                            <span class="value">$28,345.60</span>
+                            <span class="change text-success">+1.82%</span>
+                        </div>
+                        <div class="holding-allocation">
+                            <div class="allocation-bar" style="width: 28%"></div>
+                        </div>
+                    </div>
+
+                    <div class="holding-item">
+                        <div class="holding-info">
+                            <div class="holding-icon"><i class="fab fa-apple"></i></div>
+                            <div>
+                                <span class="holding-name">Apple Inc.</span>
+                                <span class="holding-amount">100 shares</span>
+                            </div>
+                        </div>
+                        <div class="holding-value">
+                            <span class="value">$17,892.00</span>
+                            <span class="change text-danger">-0.34%</span>
+                        </div>
+                        <div class="holding-allocation">
+                            <div class="allocation-bar" style="width: 18%"></div>
+                        </div>
+                    </div>
+
+                    <div class="holding-item">
+                        <div class="holding-info">
+                            <div class="holding-icon">N</div>
+                            <div>
+                                <span class="holding-name">NVIDIA</span>
+                                <span class="holding-amount">25 shares</span>
+                            </div>
+                        </div>
+                        <div class="holding-value">
+                            <span class="value">$22,308.50</span>
+                            <span class="change text-success">+4.56%</span>
+                        </div>
+                        <div class="holding-allocation">
+                            <div class="allocation-bar" style="width: 22%"></div>
+                        </div>
+                    </div>
+
+                    <div class="holding-item">
+                        <div class="holding-info">
+                            <div class="holding-icon">S</div>
+                            <div>
+                                <span class="holding-name">Solana</span>
+                                <span class="holding-amount">200 SOL</span>
+                            </div>
+                        </div>
+                        <div class="holding-value">
+                            <span class="value">$24,912.00</span>
+                            <span class="change text-success">+5.67%</span>
+                        </div>
+                        <div class="holding-allocation">
+                            <div class="allocation-bar" style="width: 25%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Trades -->
+            <section class="trades-section glass-card">
+                <div class="section-header">
+                    <h2 class="section-title">Recent Trades</h2>
+                    <a href="#" class="link-more">View All</a>
+                </div>
+                <div class="trades-list">
+                    <div class="trade-item">
+                        <div class="trade-type buy">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="trade-info">
+                            <span class="trade-pair">BTC/USD</span>
+                            <span class="trade-time">2 hours ago</span>
+                        </div>
+                        <div class="trade-details">
+                            <span class="trade-amount">+0.05 BTC</span>
+                            <span class="trade-price">@ $67,100</span>
+                        </div>
+                        <span class="trade-status completed">Completed</span>
+                    </div>
+
+                    <div class="trade-item">
+                        <div class="trade-type sell">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="trade-info">
+                            <span class="trade-pair">ETH/USD</span>
+                            <span class="trade-time">5 hours ago</span>
+                        </div>
+                        <div class="trade-details">
+                            <span class="trade-amount">-2 ETH</span>
+                            <span class="trade-price">@ $3,480</span>
+                        </div>
+                        <span class="trade-status completed">Completed</span>
+                    </div>
+
+                    <div class="trade-item">
+                        <div class="trade-type buy">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="trade-info">
+                            <span class="trade-pair">NVDA</span>
+                            <span class="trade-time">1 day ago</span>
+                        </div>
+                        <div class="trade-details">
+                            <span class="trade-amount">+10 shares</span>
+                            <span class="trade-price">@ $875.20</span>
+                        </div>
+                        <span class="trade-status completed">Completed</span>
+                    </div>
+
+                    <div class="trade-item">
+                        <div class="trade-type buy">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="trade-info">
+                            <span class="trade-pair">SOL/USD</span>
+                            <span class="trade-time">2 days ago</span>
+                        </div>
+                        <div class="trade-details">
+                            <span class="trade-amount">+50 SOL</span>
+                            <span class="trade-price">@ $118.45</span>
+                        </div>
+                        <span class="trade-status completed">Completed</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alerts -->
+            <section class="alerts-section glass-card">
+                <div class="section-header">
+                    <h2 class="section-title">Active Alerts</h2>
+                    <button class="btn btn-sm btn-primary">
+                        <i class="fas fa-plus"></i> New
+                    </button>
+                </div>
+                <div class="alerts-list">
+                    <div class="alert-item">
+                        <div class="alert-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="alert-info">
+                            <span class="alert-condition">BTC crosses above $70,000</span>
+                            <span class="alert-status">Watching</span>
+                        </div>
+                        <button class="btn-icon btn-sm"><i class="fas fa-trash"></i></button>
+                    </div>
+
+                    <div class="alert-item">
+                        <div class="alert-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="alert-info">
+                            <span class="alert-condition">ETH drops below $3,200</span>
+                            <span class="alert-status">Watching</span>
+                        </div>
+                        <button class="btn-icon btn-sm"><i class="fas fa-trash"></i></button>
+                    </div>
+
+                    <div class="alert-item triggered">
+                        <div class="alert-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="alert-info">
+                            <span class="alert-condition">NVDA reaches $900</span>
+                            <span class="alert-status">Triggered 2h ago</span>
+                        </div>
+                        <button class="btn-icon btn-sm"><i class="fas fa-redo"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="actions-section glass-card">
+                <div class="section-header">
+                    <h2 class="section-title">Quick Actions</h2>
+                </div>
+                <div class="actions-grid">
+                    <a href="{% url 'charts' %}" class="action-card hover-lift">
+                        <div class="action-icon">
+                            <i class="fas fa-chart-candlestick"></i>
+                        </div>
+                        <span>View Charts</span>
+                    </a>
+                    <a href="#" class="action-card hover-lift">
+                        <div class="action-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <span>Deposit</span>
+                    </a>
+                    <a href="#" class="action-card hover-lift">
+                        <div class="action-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <span>Trade</span>
+                    </a>
+                    <a href="{% url 'markets' %}" class="action-card hover-lift">
+                        <div class="action-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <span>Markets</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

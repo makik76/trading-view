@@ -1,0 +1,606 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}TradeView Pro - Advanced Trading Platform{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Ticker Tape -->
+<div class="ticker-tape">
+    <div class="ticker-wrapper">
+        {% for ticker in tickers %}
+        <div class="ticker-item">
+            <span class="ticker-symbol">{{ ticker.symbol }}</span>
+            <span class="ticker-price">${{ ticker.price }}</span>
+            <span class="ticker-change {% if ticker.change >= 0 %}positive{% else %}negative{% endif %}">
+                <i class="fas fa-caret-{% if ticker.change >= 0 %}up{% else %}down{% endif %}"></i>
+                {{ ticker.change }}%
+            </span>
+        </div>
+        {% empty %}
+        <div class="ticker-item">
+            <span class="ticker-symbol">BTC/USD</span>
+            <span class="ticker-price">$67,245.32</span>
+            <span class="ticker-change positive"><i class="fas fa-caret-up"></i> +2.45%</span>
+        </div>
+        <div class="ticker-item">
+            <span class="ticker-symbol">ETH/USD</span>
+            <span class="ticker-price">$3,456.78</span>
+            <span class="ticker-change positive"><i class="fas fa-caret-up"></i> +1.82%</span>
+        </div>
+        <div class="ticker-item">
+            <span class="ticker-symbol">AAPL</span>
+            <span class="ticker-price">$178.92</span>
+            <span class="ticker-change negative"><i class="fas fa-caret-down"></i> -0.34%</span>
+        </div>
+        <div class="ticker-item">
+            <span class="ticker-symbol">TSLA</span>
+            <span class="ticker-price">$245.60</span>
+            <span class="ticker-change positive"><i class="fas fa-caret-up"></i> +3.21%</span>
+        </div>
+        <div class="ticker-item">
+            <span class="ticker-symbol">GOOGL</span>
+            <span class="ticker-price">$142.35</span>
+            <span class="ticker-change positive"><i class="fas fa-caret-up"></i> +0.89%</span>
+        </div>
+        <div class="ticker-item">
+            <span class="ticker-symbol">MSFT</span>
+            <span class="ticker-price">$378.45</span>
+            <span class="ticker-change negative"><i class="fas fa-caret-down"></i> -0.12%</span>
+        </div>
+        <div class="ticker-item">
+            <span class="ticker-symbol">NVDA</span>
+            <span class="ticker-price">$892.34</span>
+            <span class="ticker-change positive"><i class="fas fa-caret-up"></i> +4.56%</span>
+        </div>
+        <div class="ticker-item">
+            <span class="ticker-symbol">EUR/USD</span>
+            <span class="ticker-price">$1.0875</span>
+            <span class="ticker-change positive"><i class="fas fa-caret-up"></i> +0.15%</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-container">
+        <div class="hero-content animate-fade-in-up">
+            <div class="hero-badge">
+                <i class="fas fa-bolt"></i>
+                <span>Trusted by 50M+ traders worldwide</span>
+            </div>
+
+            <h1 class="hero-title">
+                Where the world charts,
+                <span class="text-gradient">chats and trades</span> markets
+            </h1>
+
+            <p class="hero-description">
+                Join millions of traders and investors who use TradeView Pro's supercharts,
+                analysis tools, and real-time market data to make smarter trading decisions.
+            </p>
+
+            <div class="hero-actions">
+                <a href="{% url 'register' %}" class="btn btn-primary btn-lg btn-glow">
+                    <i class="fas fa-rocket"></i>
+                    Start for Free
+                </a>
+                <a href="{% url 'charts' %}" class="btn btn-outline btn-lg">
+                    <i class="fas fa-play-circle"></i>
+                    View Demo
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="stat-number">50M+</span>
+                    <span class="stat-text">Active Users</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-number">100+</span>
+                    <span class="stat-text">Indicators</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-text">Drawing Tools</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-number">10M+</span>
+                    <span class="stat-text">Custom Scripts</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual animate-fade-in-right">
+            <div class="chart-preview">
+                <div class="chart-header">
+                    <div class="chart-symbol">
+                        <span class="symbol-name">BTCUSD</span>
+                        <span class="symbol-exchange">COINBASE</span>
+                    </div>
+                    <div class="chart-price-info">
+                        <span class="current-price text-success">67,245.32</span>
+                        <span class="price-change text-success">+1,523.45 (+2.32%)</span>
+                    </div>
+                </div>
+                <div class="chart-canvas" id="heroChart">
+                    <svg viewBox="0 0 400 200" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#26a69a;stop-opacity:0.3" />
+                                <stop offset="100%" style="stop-color:#26a69a;stop-opacity:0" />
+                            </linearGradient>
+                        </defs>
+                        <path class="chart-area animate-line" fill="url(#chartGradient)"
+                            d="M0,150 L20,145 L40,140 L60,130 L80,135 L100,120 L120,115 L140,100 L160,110 L180,95 L200,85 L220,90 L240,70 L260,75 L280,60 L300,50 L320,55 L340,45 L360,40 L380,35 L400,30 L400,200 L0,200 Z" />
+                        <path class="chart-line animate-line" fill="none" stroke="#26a69a" stroke-width="2"
+                            d="M0,150 L20,145 L40,140 L60,130 L80,135 L100,120 L120,115 L140,100 L160,110 L180,95 L200,85 L220,90 L240,70 L260,75 L280,60 L300,50 L320,55 L340,45 L360,40 L380,35 L400,30" />
+                    </svg>
+                </div>
+                <div class="chart-toolbar">
+                    <button class="toolbar-btn active">1D</button>
+                    <button class="toolbar-btn">1W</button>
+                    <button class="toolbar-btn">1M</button>
+                    <button class="toolbar-btn">1Y</button>
+                    <button class="toolbar-btn">ALL</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-glow"></div>
+</section>
+
+<!-- Market Overview Section -->
+<section class="section market-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-title-group">
+                <h2 class="section-title">Market Overview</h2>
+                <p class="section-subtitle">Real-time data from global markets</p>
+            </div>
+            <div class="pill-toggle">
+                <button class="pill-option active" data-market="crypto">Crypto</button>
+                <button class="pill-option" data-market="stocks">Stocks</button>
+                <button class="pill-option" data-market="forex">Forex</button>
+                <button class="pill-option" data-market="indices">Indices</button>
+            </div>
+        </div>
+
+        <div class="market-grid stagger-fade">
+            <!-- Bitcoin Card -->
+            <div class="market-card hover-lift">
+                <div class="market-card-header">
+                    <div class="market-info">
+                        <div class="market-icon">₿</div>
+                        <div>
+                            <div class="market-name">Bitcoin</div>
+                            <div class="market-symbol">BTC/USD</div>
+                        </div>
+                    </div>
+                    <span class="market-badge">Crypto</span>
+                </div>
+                <div class="market-price">$67,245.32</div>
+                <div class="market-change">
+                    <span class="change-value text-success">+$1,523.45</span>
+                    <span class="change-percent change-positive">+2.32%</span>
+                </div>
+                <div class="market-chart">
+                    <svg class="mini-chart positive" viewBox="0 0 100 40">
+                        <path d="M0,35 Q10,32 20,30 T40,25 T60,20 T80,15 T100,10" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Ethereum Card -->
+            <div class="market-card hover-lift">
+                <div class="market-card-header">
+                    <div class="market-info">
+                        <div class="market-icon">Ξ</div>
+                        <div>
+                            <div class="market-name">Ethereum</div>
+                            <div class="market-symbol">ETH/USD</div>
+                        </div>
+                    </div>
+                    <span class="market-badge">Crypto</span>
+                </div>
+                <div class="market-price">$3,456.78</div>
+                <div class="market-change">
+                    <span class="change-value text-success">+$62.15</span>
+                    <span class="change-percent change-positive">+1.82%</span>
+                </div>
+                <div class="market-chart">
+                    <svg class="mini-chart positive" viewBox="0 0 100 40">
+                        <path d="M0,30 Q15,28 25,32 T50,20 T75,15 T100,12" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Apple Card -->
+            <div class="market-card hover-lift">
+                <div class="market-card-header">
+                    <div class="market-info">
+                        <div class="market-icon"><i class="fab fa-apple"></i></div>
+                        <div>
+                            <div class="market-name">Apple Inc.</div>
+                            <div class="market-symbol">AAPL</div>
+                        </div>
+                    </div>
+                    <span class="market-badge">Stock</span>
+                </div>
+                <div class="market-price">$178.92</div>
+                <div class="market-change">
+                    <span class="change-value text-danger">-$0.61</span>
+                    <span class="change-percent change-negative">-0.34%</span>
+                </div>
+                <div class="market-chart">
+                    <svg class="mini-chart negative" viewBox="0 0 100 40">
+                        <path d="M0,15 Q20,18 30,22 T60,28 T80,30 T100,35" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Tesla Card -->
+            <div class="market-card hover-lift">
+                <div class="market-card-header">
+                    <div class="market-info">
+                        <div class="market-icon">T</div>
+                        <div>
+                            <div class="market-name">Tesla Inc.</div>
+                            <div class="market-symbol">TSLA</div>
+                        </div>
+                    </div>
+                    <span class="market-badge">Stock</span>
+                </div>
+                <div class="market-price">$245.60</div>
+                <div class="market-change">
+                    <span class="change-value text-success">+$7.64</span>
+                    <span class="change-percent change-positive">+3.21%</span>
+                </div>
+                <div class="market-chart">
+                    <svg class="mini-chart positive" viewBox="0 0 100 40">
+                        <path d="M0,38 Q20,35 35,28 T60,20 T85,12 T100,8" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- NVIDIA Card -->
+            <div class="market-card hover-lift">
+                <div class="market-card-header">
+                    <div class="market-info">
+                        <div class="market-icon">N</div>
+                        <div>
+                            <div class="market-name">NVIDIA Corp</div>
+                            <div class="market-symbol">NVDA</div>
+                        </div>
+                    </div>
+                    <span class="market-badge">Stock</span>
+                </div>
+                <div class="market-price">$892.34</div>
+                <div class="market-change">
+                    <span class="change-value text-success">+$38.95</span>
+                    <span class="change-percent change-positive">+4.56%</span>
+                </div>
+                <div class="market-chart">
+                    <svg class="mini-chart positive" viewBox="0 0 100 40">
+                        <path d="M0,35 Q15,30 25,22 T50,18 T75,10 T100,5" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- EUR/USD Card -->
+            <div class="market-card hover-lift">
+                <div class="market-card-header">
+                    <div class="market-info">
+                        <div class="market-icon">€</div>
+                        <div>
+                            <div class="market-name">EUR/USD</div>
+                            <div class="market-symbol">FOREX</div>
+                        </div>
+                    </div>
+                    <span class="market-badge">Forex</span>
+                </div>
+                <div class="market-price">$1.0875</div>
+                <div class="market-change">
+                    <span class="change-value text-success">+$0.0016</span>
+                    <span class="change-percent change-positive">+0.15%</span>
+                </div>
+                <div class="market-chart">
+                    <svg class="mini-chart positive" viewBox="0 0 100 40">
+                        <path d="M0,25 Q20,28 35,22 T60,25 T80,18 T100,15" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-footer">
+            <a href="{% url 'markets' %}" class="btn btn-outline">
+                View All Markets
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="section features-section">
+    <div class="container">
+        <div class="section-header center">
+            <h2 class="section-title">Powerful Tools for <span class="text-gradient">Every Trader</span></h2>
+            <p class="section-subtitle">Professional-grade features designed to give you the edge in any market</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card glass-card hover-lift animate-fade-in-up">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-candlestick"></i>
+                </div>
+                <h3 class="feature-title">Advanced Charting</h3>
+                <p class="feature-description">
+                    Supercharts with 100+ indicators, 50+ smart drawing tools, and multi-timeframe analysis
+                    capabilities.
+                </p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Multiple chart types</li>
+                    <li><i class="fas fa-check"></i> Custom timeframes</li>
+                    <li><i class="fas fa-check"></i> Chart layouts</li>
+                </ul>
+            </div>
+
+            <div class="feature-card glass-card hover-lift animate-fade-in-up" style="animation-delay: 0.1s">
+                <div class="feature-icon feature-icon-secondary">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3 class="feature-title">Pine Script™</h3>
+                <p class="feature-description">
+                    Create custom indicators and strategies with our powerful programming language designed for traders.
+                </p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Easy to learn syntax</li>
+                    <li><i class="fas fa-check"></i> Backtesting engine</li>
+                    <li><i class="fas fa-check"></i> Strategy alerts</li>
+                </ul>
+            </div>
+
+            <div class="feature-card glass-card hover-lift animate-fade-in-up" style="animation-delay: 0.2s">
+                <div class="feature-icon feature-icon-tertiary">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <h3 class="feature-title">Smart Alerts</h3>
+                <p class="feature-description">
+                    Set price alerts, indicator alerts, and strategy alerts with instant notifications across all
+                    devices.
+                </p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Price alerts</li>
+                    <li><i class="fas fa-check"></i> Technical alerts</li>
+                    <li><i class="fas fa-check"></i> Webhook integration</li>
+                </ul>
+            </div>
+
+            <div class="feature-card glass-card hover-lift animate-fade-in-up" style="animation-delay: 0.3s">
+                <div class="feature-icon feature-icon-success">
+                    <i class="fas fa-filter"></i>
+                </div>
+                <h3 class="feature-title">Stock Screener</h3>
+                <p class="feature-description">
+                    Scan thousands of instruments with advanced filters to find trading opportunities in seconds.
+                </p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> 100+ filters</li>
+                    <li><i class="fas fa-check"></i> Real-time scanning</li>
+                    <li><i class="fas fa-check"></i> Custom screeners</li>
+                </ul>
+            </div>
+
+            <div class="feature-card glass-card hover-lift animate-fade-in-up" style="animation-delay: 0.4s">
+                <div class="feature-icon feature-icon-warning">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 class="feature-title">Social Trading</h3>
+                <p class="feature-description">
+                    Connect with millions of traders, share ideas, and discover new strategies from the community.
+                </p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Public ideas</li>
+                    <li><i class="fas fa-check"></i> Live streams</li>
+                    <li><i class="fas fa-check"></i> Trader rankings</li>
+                </ul>
+            </div>
+
+            <div class="feature-card glass-card hover-lift animate-fade-in-up" style="animation-delay: 0.5s">
+                <div class="feature-icon feature-icon-danger">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3 class="feature-title">Multi-Platform</h3>
+                <p class="feature-description">
+                    Trade from anywhere with our desktop, web, and mobile apps. Your charts sync across all devices.
+                </p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Web platform</li>
+                    <li><i class="fas fa-check"></i> Desktop app</li>
+                    <li><i class="fas fa-check"></i> iOS & Android</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="section stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card hover-lift">
+                <div class="stat-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="stat-value">50M+</div>
+                <div class="stat-label">Traders Worldwide</div>
+                <div class="stat-trend text-success">
+                    <i class="fas fa-arrow-up"></i> 25% this year
+                </div>
+            </div>
+
+            <div class="stat-card hover-lift">
+                <div class="stat-icon success">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-value">1.5B+</div>
+                <div class="stat-label">Charts per Month</div>
+                <div class="stat-trend text-success">
+                    <i class="fas fa-arrow-up"></i> 40% growth
+                </div>
+            </div>
+
+            <div class="stat-card hover-lift">
+                <div class="stat-icon warning">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div class="stat-value">10M+</div>
+                <div class="stat-label">Custom Scripts</div>
+                <div class="stat-trend text-success">
+                    <i class="fas fa-arrow-up"></i> 15% this month
+                </div>
+            </div>
+
+            <div class="stat-card hover-lift">
+                <div class="stat-icon danger">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div class="stat-value">5M+</div>
+                <div class="stat-label">Trading Ideas</div>
+                <div class="stat-trend text-success">
+                    <i class="fas fa-arrow-up"></i> Daily growing
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section cta-section">
+    <div class="container">
+        <div class="cta-card glass-card">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to <span class="text-gradient">Transform</span> Your Trading?</h2>
+                <p class="cta-description">
+                    Join millions of traders who have already discovered the power of TradeView Pro.
+                    Start with a free account and upgrade anytime.
+                </p>
+                <div class="cta-actions">
+                    <a href="{% url 'register' %}" class="btn btn-primary btn-lg btn-glow">
+                        <i class="fas fa-rocket"></i>
+                        Get Started Free
+                    </a>
+                    <a href="{% url 'pricing' %}" class="btn btn-outline btn-lg">
+                        View Pricing
+                    </a>
+                </div>
+                <p class="cta-note">
+                    <i class="fas fa-check-circle"></i>
+                    No credit card required • Free forever plan available
+                </p>
+            </div>
+            <div class="cta-visual">
+                <div class="cta-decoration">
+                    <div class="decoration-circle circle-1"></div>
+                    <div class="decoration-circle circle-2"></div>
+                    <div class="decoration-circle circle-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="section testimonials-section">
+    <div class="container">
+        <div class="section-header center">
+            <h2 class="section-title">Loved by <span class="text-gradient">Traders</span> Worldwide</h2>
+            <p class="section-subtitle">See what our community has to say about TradeView Pro</p>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card glass-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">
+                        <img src="{% static 'images/avatar-1.jpg' %}" alt="User"
+                            onerror="this.src='https://ui-avatars.com/api/?name=John+D&background=2962ff&color=fff'">
+                    </div>
+                    <div>
+                        <div class="testimonial-name">John Davidson</div>
+                        <div class="testimonial-role">Day Trader, New York</div>
+                    </div>
+                </div>
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">
+                    "TradeView Pro has completely transformed how I analyze markets. The charting tools are incredibly
+                    powerful and the community insights are invaluable."
+                </p>
+            </div>
+
+            <div class="testimonial-card glass-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">
+                        <img src="{% static 'images/avatar-2.jpg' %}" alt="User"
+                            onerror="this.src='https://ui-avatars.com/api/?name=Sarah+M&background=7c3aed&color=fff'">
+                    </div>
+                    <div>
+                        <div class="testimonial-name">Sarah Mitchell</div>
+                        <div class="testimonial-role">Crypto Investor, London</div>
+                    </div>
+                </div>
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">
+                    "The Pine Script feature is amazing! I was able to create my own custom indicators and now my
+                    trading strategy is fully automated."
+                </p>
+            </div>
+
+            <div class="testimonial-card glass-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">
+                        <img src="{% static 'images/avatar-3.jpg' %}" alt="User"
+                            onerror="this.src='https://ui-avatars.com/api/?name=Mike+R&background=00bcd4&color=fff'">
+                    </div>
+                    <div>
+                        <div class="testimonial-name">Mike Rodriguez</div>
+                        <div class="testimonial-role">Swing Trader, Miami</div>
+                    </div>
+                </div>
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="testimonial-text">
+                    "Best charting platform I've ever used. The real-time alerts have helped me catch so many trading
+                    opportunities I would have missed otherwise."
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/home.js' %}"></script>
+{% endblock %}

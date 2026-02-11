@@ -1,0 +1,405 @@
+/* ================================
+   TradeView Pro - Markets Page Styles
+   ================================ */
+
+.markets-page {
+    padding: var(--space-xl) 0 var(--space-3xl);
+}
+
+/* === Page Header === */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-2xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.page-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: var(--space-sm);
+}
+
+.page-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+.search-large {
+    position: relative;
+    width: 320px;
+}
+
+.search-large i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+.search-large input {
+    width: 100%;
+    padding: 14px 20px 14px 48px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: all var(--transition-fast);
+}
+
+.search-large input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(41, 98, 255, 0.1);
+}
+
+.search-large input::placeholder {
+    color: var(--text-muted);
+}
+
+/* === Market Categories === */
+.market-categories {
+    display: flex;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+    flex-wrap: wrap;
+}
+
+.category-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-lg);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: all var(--transition-fast);
+}
+
+.category-btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-white);
+}
+
+.category-btn.active {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: white;
+}
+
+.category-btn i {
+    font-size: 0.9rem;
+}
+
+/* === Market Stats Bar === */
+.market-stats-bar {
+    display: flex;
+    gap: var(--space-2xl);
+    padding: var(--space-lg) var(--space-xl);
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-2xl);
+}
+
+.market-stats-bar .stat-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.market-stats-bar .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.market-stats-bar .stat-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-white);
+    font-family: var(--font-mono);
+}
+
+.market-stats-bar .stat-change {
+    font-size: 0.85rem;
+    font-family: var(--font-mono);
+}
+
+/* === Section Styles === */
+.section {
+    margin-bottom: var(--space-2xl);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-lg);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-white);
+}
+
+.link-more {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--accent-primary);
+    font-weight: 500;
+    transition: gap var(--transition-fast);
+}
+
+.link-more:hover {
+    gap: var(--space-md);
+}
+
+/* === Trending Grid === */
+.trending-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-lg);
+}
+
+.trending-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.trending-card:hover {
+    border-color: var(--accent-primary);
+}
+
+.trending-rank {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.trending-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.trending-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-white);
+}
+
+.trending-name {
+    display: block;
+    font-weight: 600;
+    color: var(--text-white);
+}
+
+.trending-symbol {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.trending-price {
+    text-align: right;
+}
+
+.trending-price .price {
+    display: block;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    color: var(--text-white);
+}
+
+.trending-price .change {
+    font-size: 0.85rem;
+    font-family: var(--font-mono);
+}
+
+.trending-card .mini-chart {
+    width: 60px;
+    height: 24px;
+}
+
+/* === Table Controls === */
+.table-controls {
+    display: flex;
+    gap: var(--space-md);
+}
+
+/* === Table Container === */
+.table-container {
+    overflow: hidden;
+    padding: 0;
+}
+
+.table-container .data-table {
+    margin: 0;
+}
+
+.table-row {
+    cursor: pointer;
+}
+
+.table-row:hover {
+    background: rgba(41, 98, 255, 0.05);
+}
+
+.price-cell {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--text-white);
+}
+
+.change-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.change-positive {
+    background: rgba(38, 166, 154, 0.15);
+    color: var(--color-success);
+}
+
+.change-negative {
+    background: rgba(239, 83, 80, 0.15);
+    color: var(--color-danger);
+}
+
+.data-table .mini-chart {
+    width: 60px;
+    height: 20px;
+}
+
+/* === Pagination === */
+.table-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-xl);
+}
+
+.page-btn {
+    min-width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: all var(--transition-fast);
+}
+
+.page-btn:hover:not(:disabled) {
+    border-color: var(--accent-primary);
+    color: var(--text-white);
+}
+
+.page-btn.active {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: white;
+}
+
+.page-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.page-ellipsis {
+    color: var(--text-muted);
+    padding: 0 var(--space-sm);
+}
+
+/* === Responsive === */
+@media (max-width: 992px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-lg);
+    }
+
+    .search-large {
+        width: 100%;
+    }
+
+    .market-stats-bar {
+        flex-wrap: wrap;
+        gap: var(--space-lg);
+    }
+}
+
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 2rem;
+    }
+
+    .trending-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .trending-card {
+        grid-template-columns: auto 1fr auto;
+    }
+
+    .trending-card .mini-chart {
+        display: none;
+    }
+
+    .data-table th:nth-child(5),
+    .data-table td:nth-child(5),
+    .data-table th:nth-child(6),
+    .data-table td:nth-child(6),
+    .data-table th:nth-child(7),
+    .data-table td:nth-child(7) {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .market-categories {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: var(--space-sm);
+    }
+
+    .category-btn {
+        flex-shrink: 0;
+    }
+}

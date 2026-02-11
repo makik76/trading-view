@@ -1,0 +1,66 @@
+# generated: 2026-01-31
+# project: tradingview
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+
+generated: 2026-01-31
+project: tradingview
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+
+development_status:
+  # Epic 1: User Authentication & Management
+  epic-1: backlog
+  1-1-user-registration-with-tier-selection: in-progress
+  1-2-user-login-with-jwt: backlog
+  1-3-multi-factor-authentication-setup: backlog
+  1-4-user-profile-management: backlog
+  1-5-api-key-management: backlog
+  epic-1-retrospective: optional
+
+  # Epic 2: Market Data System
+  epic-2: backlog
+  2-1-instrument-management-and-configuration: backlog
+  2-2-historical-data-ingestion-service: backlog
+  2-3-real-time-price-ticker: backlog
+  2-4-websocket-streaming-server: backlog
+  2-5-market-data-rest-api: backlog
+  epic-2-retrospective: optional
+
+  # Epic 3: AI Analysis Engine
+  epic-3: backlog
+  epic-3-retrospective: optional
+
+  # Epic 4: Advanced Charting & Dashboard
+  epic-4: backlog
+  epic-4-retrospective: optional
+
+  # Epic 5: Trading & Broker Integration
+  epic-5: backlog
+  epic-5-retrospective: optional
+
+  # Epic 6: Backtesting Framework
+  epic-6: backlog
+  epic-6-retrospective: optional
